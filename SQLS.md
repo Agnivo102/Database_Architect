@@ -12,20 +12,21 @@ A practical guide to the Oracle SQL and command scripts in [`DB_Scripts`](DB_Scr
 4. Run SQL scripts in SQL*Plus or a compatible Oracle SQL tool.
 5. Review the output before changing database settings or stopping work.
 
-```mermaid
-flowchart TD
-    A[Database issue or check] --> B{What area?}
-    B -->|Speed| C[Performance and SQL]
-    B -->|Disk or memory| D[Health and capacity]
-    B -->|Primary/standby| E[Data Guard]
-    B -->|Backup job| F[Backup and recovery]
-    B -->|Locked session| G[Sessions and locks]
-    C --> H[Run script and read output]
-    D --> H
-    E --> H
-    F --> H
-    G --> H
-    H --> I[Take action only where needed]
+```text
+[Database issue or check]
+          |
+          v
+      What area?
+    /----+----\
+ Speed  Disk  Standby  Backup  Locks
+   |     |      |        |       |
+   +-----+------+--------+-------+
+                 |
+                 v
+        [Run script / read output]
+                 |
+                 v
+        [Take action if needed]
 ```
 
 ## Contents
@@ -43,13 +44,18 @@ flowchart TD
 
 ## Database Health and Capacity
 
-```mermaid
-flowchart LR
-    A[Run health script] --> B[Oracle views collect metrics]
-    B --> C[Read the result table]
-    C --> D{Is usage high or unusual?}
-    D -->|Yes| E[Investigate and tune]
-    D -->|No| F[Keep monitoring]
+```text
+[Health script]
+      |
+      v
+[Oracle metrics] --> [Result table]
+                         |
+                         v
+                  High or unusual?
+                   /           \
+                 Yes            No
+                  |              |
+          [Investigate]      [Keep monitoring]
 ```
 
 | Script | Simple purpose |
@@ -82,11 +88,17 @@ Check SGA Usage: It runs Oracle queries and presents the requested database info
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -124,11 +136,17 @@ DATABASE SIZE , USED, FREE: It runs Oracle queries and presents the requested da
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -164,11 +182,17 @@ Compares database growth month by month.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -191,11 +215,17 @@ DB Server Details: It runs Oracle queries and presents the requested database in
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -273,11 +303,17 @@ Frag: It reads object metadata to show table or index details.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -302,11 +338,17 @@ Fragment: It runs Oracle queries and presents the requested database information
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -331,11 +373,17 @@ Fragment1: It reads object metadata to show table or index details.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -355,11 +403,17 @@ How to check FRA location utilization in: It runs Oracle queries and presents th
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -385,11 +439,17 @@ How to find memory used by Oracle: It runs Oracle queries and presents the reque
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -419,11 +479,17 @@ Hugepages Details: It contains Oracle administration commands or queries for thi
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -461,11 +527,17 @@ Hugepages Details.sql: It contains Oracle administration commands or queries for
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -503,11 +575,17 @@ Shows indexes that may be wasting space or becoming inefficient.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -614,11 +692,17 @@ Lastanal: It reads object metadata to show table or index details.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -640,11 +724,17 @@ Oracle License Details: It contains Oracle administration commands or queries fo
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -691,11 +781,17 @@ Rman tablespace backup: It contains Oracle administration commands or queries fo
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -725,11 +821,17 @@ Rman tablespace backup.sql: It contains Oracle administration commands or querie
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -759,11 +861,17 @@ Sga: It runs Oracle queries and presents the requested database information in a
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -786,11 +894,17 @@ Tablespace Utilization: It runs Oracle queries and presents the requested databa
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -828,11 +942,17 @@ Top25frag: It reads object metadata to show table or index details.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -854,12 +974,20 @@ order by 5 desc ) where rownum < 25;
 
 ## Performance and SQL Tuning
 
-```mermaid
-flowchart LR
-    A[Find slow SQL or wait] --> B[Capture SQL ID / plan]
-    B --> C[Compare AWR, waits, and reads]
-    C --> D[Change SQL, index, or resources]
-    D --> E[Compare elapsed time again]
+```text
+[Slow SQL / wait]
+       |
+       v
+[SQL ID / plan]
+       |
+       v
+[AWR + waits + reads]
+       |
+       v
+[SQL / index / resource change]
+       |
+       v
+[Compare elapsed time]
 ```
 
 | Script | Simple purpose |
@@ -911,11 +1039,17 @@ Abc: It contains Oracle administration commands or queries for this database tas
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -934,11 +1068,17 @@ Shows how much redo data is generated by hour.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1051,11 +1191,17 @@ Shows the AWR retention settings and how long Oracle keeps performance snapshots
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1087,11 +1233,17 @@ Awr plan: It reads historical performance data from AWR or DBA views and turns i
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1110,11 +1262,17 @@ BACKUP COMMANDS: It contains Oracle administration commands or queries for this 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1147,11 +1305,17 @@ Bestplan: It reads historical performance data from AWR or DBA views and turns i
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1210,11 +1374,17 @@ Coe xfr sql profile: It reads historical performance data from AWR or DBA views 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1719,11 +1889,17 @@ Cursor Flush: It runs Oracle queries and presents the requested database informa
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1754,11 +1930,17 @@ Breaks down database time into useful activity types such as SQL and wait time.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1816,11 +1998,17 @@ Dba hist snapshot: It reads historical performance data from AWR or DBA views an
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1876,11 +2064,17 @@ Dplan: It runs Oracle queries and presents the requested database information in
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1901,11 +2095,17 @@ Dplanawr: It reads historical performance data from AWR or DBA views and turns i
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1925,11 +2125,17 @@ Event: It runs Oracle queries and presents the requested database information in
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1953,11 +2159,17 @@ Find SQL: It runs Oracle queries and presents the requested database information
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -1985,11 +2197,17 @@ Looks up detailed information for a given SQL ID.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2072,11 +2290,17 @@ Latch Details: It runs Oracle queries and presents the requested database inform
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2117,11 +2341,17 @@ Pchange: It reads historical performance data from AWR or DBA views and turns it
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2157,11 +2387,17 @@ PGA Intensive SQLs: It reads historical performance data from AWR or DBA views a
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2196,11 +2432,17 @@ Plancursor: It runs Oracle queries and presents the requested database informati
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2220,11 +2462,17 @@ Lists RMAN backup jobs and their status and timing.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2289,11 +2537,17 @@ Sql changed elapsedtime: It reads historical performance data from AWR or DBA vi
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2414,11 +2668,17 @@ Sqlhist: It reads historical performance data from AWR or DBA views and turns it
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2454,11 +2714,17 @@ Sqlhistory: It reads historical performance data from AWR or DBA views and turns
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2485,11 +2751,17 @@ Looks up detailed information for a given SQL ID.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2585,11 +2857,17 @@ Sqlid info: It reads historical performance data from AWR or DBA views and turns
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2748,11 +3026,17 @@ Sqlid phv: It reads historical performance data from AWR or DBA views and turns 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2871,11 +3155,17 @@ Sqlidwaits: It runs Oracle queries and presents the requested database informati
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2895,11 +3185,17 @@ Sqls doing full table scan: It runs Oracle queries and presents the requested da
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -2921,11 +3217,17 @@ Looks up detailed information for a given SQL ID.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3010,11 +3312,17 @@ Sqlwaitobj: It runs Oracle queries and presents the requested database informati
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3034,11 +3342,17 @@ Temp TBS Intensive Sql: It reads historical performance data from AWR or DBA vie
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3073,11 +3387,17 @@ Shows segments with the highest physical I/O.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3152,11 +3472,17 @@ Top sqls: It reads historical performance data from AWR or DBA views and turns i
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3226,11 +3552,17 @@ Trace All Sessions of User: It contains Oracle administration commands or querie
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3261,11 +3593,17 @@ Useful SQL to query AWR data: It reads historical performance data from AWR or D
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3362,11 +3700,17 @@ Viewdef: It runs Oracle queries and presents the requested database information 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3386,11 +3730,17 @@ Waitevents contributors: It reads historical performance data from AWR or DBA vi
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3451,11 +3801,17 @@ Whats changed: It reads historical performance data from AWR or DBA views and tu
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3586,13 +3942,21 @@ order by norm_stddev
 
 ## Backup and Recovery
 
-```mermaid
-flowchart LR
-    A[Backup or archive job runs] --> B[RMAN / Data Pump records details]
-    B --> C[Script reports status and timing]
-    C --> D{Job succeeded?}
-    D -->|Yes| E[Retain according to policy]
-    D -->|No| F[Check logs and retry]
+```text
+[Backup or archive job]
+          |
+          v
+[RMAN / Data Pump records]
+          |
+          v
+[Status and timing]
+          |
+          v
+      Succeeded?
+       /       \
+     Yes        No
+      |          |
+ [Retain]   [Check logs]
 ```
 
 | Script | Simple purpose |
@@ -3612,11 +3976,17 @@ Archive log count of the day: It runs Oracle queries and presents the requested 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3637,11 +4007,17 @@ Archive log generation details Day wise: It runs Oracle queries and presents the
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3662,11 +4038,17 @@ Checks the status and progress of active Data Pump jobs.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3722,11 +4104,17 @@ Creates or restores a Data Pump export/import command example.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3773,11 +4161,17 @@ Log mining steps: It runs Oracle queries and presents the requested database inf
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3840,11 +4234,17 @@ Rman incremental backup: It contains Oracle administration commands or queries f
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3870,14 +4270,21 @@ release channel c2 ;
 
 ## Data Guard and Standby
 
-```mermaid
-flowchart LR
-    A[Primary database] <-->|Redo transport| B[Standby database]
-    B --> C[Apply redo]
-    C --> D[Script checks lag and errors]
-    D --> E{Standby is current?}
-    E -->|Yes| F[Normal]
-    E -->|No| G[Investigate gap]
+```text
+[Primary] <---- Redo transport ----> [Standby]
+                                      |
+                                      v
+                                  [Apply redo]
+                                      |
+                                      v
+                                  [Check lag]
+                                      |
+                                      v
+                              Standby current?
+                               /          \
+                             Yes           No
+                              |             |
+                           [Normal]  [Investigate gap]
 ```
 
 | Script | Simple purpose |
@@ -3905,11 +4312,17 @@ Change Max availabilty to max performance: It reads or provides RMAN backup and 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -3946,11 +4359,17 @@ Check Standby Gap: It runs Oracle queries and presents the requested database in
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -4022,11 +4441,17 @@ CREATE CONTROL FILE SCRIPT: It contains Oracle administration commands or querie
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -4073,11 +4498,17 @@ DataGuard Configuration Check Script: It reads Data Guard or redo destination in
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -4388,11 +4819,17 @@ DataGuard Configuration Check Script.sql: It reads Data Guard or redo destinatio
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -4704,11 +5141,17 @@ Runs a broad database health check across sessions, waits, SQL, storage, and ins
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -5248,11 +5691,17 @@ Srdc DGlogicalStby diag: It reads Data Guard or redo destination information to 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -5568,11 +6017,17 @@ Srdc DGPhyStby diag: It reads Data Guard or redo destination information to show
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -5863,11 +6318,17 @@ Srdc DGPrimary diag: It reads historical performance data from AWR or DBA views 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6247,11 +6708,17 @@ Standby Core Collection Script: It reads Data Guard or redo destination informat
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6433,11 +6900,17 @@ Standby Core Collection Script.sql: It reads Data Guard or redo destination info
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6620,11 +7093,17 @@ StandBy Important: It reads Data Guard or redo destination information to show s
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6714,11 +7193,17 @@ StandBy Important.sql: It reads Data Guard or redo destination information to sh
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6793,11 +7278,17 @@ Standby monitor lag rac: It runs Oracle queries and presents the requested datab
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6865,12 +7356,17 @@ FROM V$ARCHIVED_LOG WHERE DEST_ID=2 AND APPLIED='YES' and THREAD#=2
 
 ## RAC and ASM
 
-```mermaid
-flowchart LR
-    A[RAC nodes] --> B[Collect cluster-wide metrics]
-    B --> C[ASM disks and instances]
-    C --> D[Compare node health]
-    D --> E[Fix uneven load or disk issues]
+```text
+[RAC nodes]
+     |
+     v
+[Cluster metrics] --> [ASM disks / instances]
+     |                       |
+     v                       v
+[Compare node health] <----------+
+     |
+     v
+[Fix load or disk issue]
 ```
 
 | Script | Simple purpose |
@@ -6890,11 +7386,17 @@ Shows how much space is used in Oracle Automatic Storage Management (ASM) disk g
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6944,11 +7446,17 @@ Asmspace: It reads ASM metadata to show disk group or disk health and capacity.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -6968,11 +7476,17 @@ GG STOP START SCRIPT EVERY 6 HRS FOR CRON: It contains Oracle administration com
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7013,11 +7527,17 @@ RAC COMMANDS: It contains Oracle administration commands or queries for this dat
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7208,11 +7728,17 @@ RAC Important: It runs Oracle queries and presents the requested database inform
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7402,11 +7928,17 @@ Status of RAC DB: It contains Oracle administration commands or queries for this
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7446,13 +7978,21 @@ ORDER BY
 
 ## Sessions, Locks, and Blocking
 
-```mermaid
-flowchart LR
-    A[Sessions run SQL] --> B[Script finds waits and locks]
-    B --> C[Identify blocker and waiting session]
-    C --> D{Blocking session is legitimate?}
-    D -->|Yes| E[Wait or optimize]
-    D -->|No| F[Terminate or fix transaction]
+```text
+[Running sessions]
+       |
+       v
+[Waits and locks]
+       |
+       v
+[Blocker / waiting session]
+       |
+       v
+ Blocking legitimate?
+    /            \
+  Yes             No
+   |               |
+[Wait / tune]  [Fix or stop]
 ```
 
 | Script | Simple purpose |
@@ -7489,11 +8029,17 @@ Shows recent database activity by reading ASH-style session history.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7614,11 +8160,17 @@ Active: It reads Oracle session information to show who is connected and what a 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7707,11 +8259,17 @@ Lists active sessions with SQL and wait information so you can see what work is 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7751,11 +8309,17 @@ As: It reads Oracle session information to show who is connected and what a sess
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7792,11 +8356,17 @@ Shows CPU use by database or session activity.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7845,11 +8415,17 @@ DATABASE cpu uses for specific session: It reads Oracle session information to s
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7898,11 +8474,17 @@ Directpathreadtemp: It reads Oracle session information to show who is connected
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7922,11 +8504,17 @@ Find active sessions in oracle database: It reads Oracle session information to 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7965,11 +8553,17 @@ Find current running sql: It reads Oracle session information to show who is con
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -7999,11 +8593,17 @@ Find waitevents in database: It reads Oracle session information to show who is 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8033,11 +8633,17 @@ Library Cache Locks: It reads Oracle session information to show who is connecte
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8126,11 +8732,17 @@ Lock1: It reads Oracle session information to show who is connected and what a s
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8159,11 +8771,17 @@ Lock resource1: It reads Oracle session information to show who is connected and
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8187,11 +8805,17 @@ Ospid: It reads Oracle session information to show who is connected and what a s
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8217,11 +8841,17 @@ Rac diag: It reads Oracle session information to show who is connected and what 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8738,11 +9368,17 @@ RAC LRTs: It reads Oracle session information to show who is connected and what 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8781,11 +9417,17 @@ Rman monitoring: It reads Oracle session information to show who is connected an
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8810,11 +9452,17 @@ Rowlock: It reads Oracle session information to show who is connected and what a
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8835,11 +9483,17 @@ Sessions library cache lock: It reads Oracle session information to show who is 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -8881,11 +9535,17 @@ Sessions Utilization: It reads Oracle session information to show who is connect
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9046,11 +9706,17 @@ Showlock: It reads Oracle session information to show who is connected and what 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9248,11 +9914,17 @@ Sid from ospid: It reads Oracle session information to show who is connected and
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9278,11 +9950,17 @@ Top 10 Active Sessions: It reads Oracle session information to show who is conne
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9317,12 +9995,20 @@ where rownum < 11;
 
 ## Objects, Tables, and Statistics
 
-```mermaid
-flowchart LR
-    A[Database objects] --> B[Script checks size / indexes / stats]
-    B --> C[Find unused or inefficient objects]
-    C --> D[Rebuild, gather, or repartition]
-    D --> E[Retest performance]
+```text
+[Database objects]
+       |
+       v
+[Size / indexes / stats]
+       |
+       v
+[Unused or inefficient object]
+       |
+       v
+[Rebuild / gather / partition]
+       |
+       v
+[Retest performance]
 ```
 
 | Script | Simple purpose |
@@ -9353,11 +10039,17 @@ Column Usage: It runs Oracle queries and presents the requested database informa
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9390,11 +10082,17 @@ Finds DDL information for database objects.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9432,11 +10130,17 @@ Collects object information for database schemas.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9519,11 +10223,17 @@ Shows or generates commands to collect optimizer statistics.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9580,11 +10290,17 @@ Ind: It runs Oracle queries and presents the requested database information in a
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9612,11 +10328,17 @@ Index: It reads Oracle storage metadata to show space usage or object size.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9654,11 +10376,17 @@ Inittranstable: It reads object metadata to show table or index details.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9677,11 +10405,17 @@ Objects: It runs Oracle queries and presents the requested database information 
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9705,11 +10439,17 @@ Partitions expimp stats: It contains Oracle administration commands or queries f
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9738,11 +10478,17 @@ Schema details: It runs Oracle queries and presents the requested database infor
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9761,11 +10507,17 @@ Stale Stats: It contains Oracle administration commands or queries for this data
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9795,11 +10547,17 @@ Stale stats: It reads object metadata to show table or index details.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9852,11 +10610,17 @@ Statistics: It runs Oracle queries and presents the requested database informati
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9913,11 +10677,17 @@ Statistics.sql: It runs Oracle queries and presents the requested database infor
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9950,11 +10720,17 @@ Tablestats: It runs Oracle queries and presents the requested database informati
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -9975,11 +10751,17 @@ Tabsize: It reads Oracle storage metadata to show space usage or object size.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -10003,11 +10785,17 @@ Track DB USAGE: It runs Oracle queries and presents the requested database infor
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -10045,12 +10833,20 @@ SQL>
 
 ## Links and Administration
 
-```mermaid
-flowchart LR
-    A[Administrative task] --> B[Collect object, job, or link details]
-    B --> C[Choose required action]
-    C --> D[Run approved command]
-    D --> E[Verify the result]
+```text
+[Administration task]
+          |
+          v
+[Object / job / link details]
+          |
+          v
+[Choose required action]
+          |
+          v
+[Run approved command]
+          |
+          v
+[Verify result]
 ```
 
 | Script | Simple purpose |
@@ -10067,11 +10863,17 @@ Copy of Privileges: It runs Oracle queries and presents the requested database i
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -10108,11 +10910,17 @@ Lists database links and their connection targets.
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
@@ -10169,11 +10977,17 @@ Scheduler Job Details: It reads database scheduler or job metadata to show job s
 
 **Simple flow:**
 
-```mermaid
-flowchart LR
-    A[Start SQL script] --> B[Oracle reads database metadata]
-    B --> C[Output result rows or commands]
-    C --> D[Review and decide next step]
+```text
+[Start script]
+      |
+      v
+[Oracle reads database metadata]
+      |
+      v
+[Result rows or commands]
+      |
+      v
+[Review and decide next step]
 ```
 
 <details>
