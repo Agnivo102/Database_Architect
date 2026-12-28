@@ -1,0 +1,76 @@
+name: Update wiki topic guide
+
+on:
+  gollum:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki-topic-guide
+  cancel-in-progress: false
+
+jobs:
+  update-guide:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch wiki Git objects
+        # No checkout avoids filesystem filename limits on long wiki page titles.
+        run: git clone --no-checkout --depth 1 "https://github.com/${GITHUB_REPOSITORY}.wiki.git" "$RUNNER_TEMP/wiki"
+
+      - name: Prepare update branch
+        env:
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="automation/wiki-guide-update"
+          git fetch origin "+refs/heads/$BASE_BRANCH:refs/remotes/origin/$BASE_BRANCH"
+          git switch --force-create "$branch" "refs/remotes/origin/$BASE_BRANCH"
+
+      - name: Regenerate guide
+        run: python3 scripts/generate_wiki_guide.py "$RUNNER_TEMP/wiki" guide.md
+
+      - name: Open or update guide pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          branch="automation/wiki-guide-update"
+
+          if git diff --quiet -- guide.md; then
+            echo "guide.md is already up to date"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide.md
+          git commit -m "Update wiki topic guide"
+
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+            git push --force-with-lease origin "$branch"
+          else
+            git push --set-upstream origin "$branch"
+          fi
+
+          pull_request="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [[ -z "$pull_request" ]]; then
+            gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base "$BASE_BRANCH" \
+              --head "$branch" \
+              --title "Update wiki topic guide" \
+              --body "Regenerates \`guide.md\` from the latest wiki page and section headings."
+          else
+            echo "Updated existing guide pull request #$pull_request"
+          fi
