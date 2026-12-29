@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Train and evaluate a topic classifier from the categorized wiki headings.
+"""Train and evaluate a topic classifier from wiki and Oracle-sourced topics.
 
 The current category assignments are weak labels: every heading inherits its
 wiki page's existing guide category. A page-held-out score measures agreement
-with those assignments, not independently verified topic labels.
+with those assignments, not independently verified topic labels. Oracle topic
+headings are labeled from their source document's subject area.
 """
 
 import argparse
@@ -108,6 +109,35 @@ def extract_examples(wiki_repo):
     return examples
 
 
+def load_topic_examples(path):
+    examples = []
+    with path.open(encoding="utf-8") as source:
+        for line_number, line in enumerate(source, start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise ValueError(f"{path}:{line_number}: invalid JSON") from error
+            text = record.get("text")
+            label = record.get("label")
+            topic = record.get("topic", text)
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError(f"{path}:{line_number}: missing topic text")
+            if label not in CATEGORY_NAMES:
+                raise ValueError(f"{path}:{line_number}: unknown category {label!r}")
+            examples.append(
+                {
+                    "text": text,
+                    "label": label,
+                    "group": f"external:{record.get('source_path', path.name)}",
+                    "topic": topic if isinstance(topic, str) else text,
+                    "source": record.get("source", "curated"),
+                }
+            )
+    return examples
+
+
 def new_classifier():
     return XGBClassifier(
         objective="multi:softprob",
@@ -125,31 +155,52 @@ def new_classifier():
     )
 
 
-def cross_validated_predictions(examples, folds):
-    texts = [example["text"] for example in examples]
-    labels = [CATEGORY_NAMES.index(example["label"]) for example in examples]
-    groups = [example["group"] for example in examples]
+def cross_validated_predictions(wiki_examples, external_examples, folds):
+    labels = [CATEGORY_NAMES.index(example["label"]) for example in wiki_examples]
+    groups = [example["group"] for example in wiki_examples]
     splitter = StratifiedGroupKFold(
         n_splits=folds,
         shuffle=True,
         random_state=42,
     )
-    predictions = [None] * len(examples)
+    predictions = [None] * len(wiki_examples)
 
     for fold_number, (train_indices, test_indices) in enumerate(
-        splitter.split(texts, labels, groups), start=1
+        splitter.split(
+            [example["text"] for example in wiki_examples], labels, groups
+        ),
+        start=1,
     ):
+        held_out_topics = {
+            wiki_examples[index]["topic"].casefold().strip()
+            for index in test_indices
+        }
+        fold_external = [
+            example
+            for example in external_examples
+            if example["topic"].casefold().strip() not in held_out_topics
+        ]
+        training_examples = fold_external + [
+            wiki_examples[index] for index in train_indices
+        ]
+        training_texts = [example["text"] for example in training_examples]
         vectorizer = TfidfVectorizer(
             ngram_range=(1, 2),
             max_features=10000,
             sublinear_tf=True,
         )
-        training_features = vectorizer.fit_transform(
-            [texts[i] for i in train_indices]
+        training_features = vectorizer.fit_transform(training_texts)
+        test_features = vectorizer.transform(
+            [wiki_examples[i]["text"] for i in test_indices]
         )
-        test_features = vectorizer.transform([texts[i] for i in test_indices])
         model = new_classifier()
-        model.fit(training_features, [labels[i] for i in train_indices])
+        model.fit(
+            training_features,
+            [
+                CATEGORY_NAMES.index(example["label"])
+                for example in training_examples
+            ],
+        )
         fold_predictions = model.predict(test_features).astype(int)
         for index, prediction in zip(test_indices, fold_predictions):
             predictions[index] = int(prediction)
@@ -165,8 +216,9 @@ def cross_validated_predictions(examples, folds):
     return labels, predictions
 
 
-def save_model(output_dir, examples, accuracy):
+def save_model(output_dir, wiki_examples, external_examples, accuracy):
     output_dir.mkdir(parents=True, exist_ok=True)
+    examples = external_examples + wiki_examples
     texts = [example["text"] for example in examples]
     labels = [CATEGORY_NAMES.index(example["label"]) for example in examples]
     vectorizer = TfidfVectorizer(
@@ -194,9 +246,16 @@ def save_model(output_dir, examples, accuracy):
     metadata = {
         "categories": CATEGORY_NAMES,
         "training_topic_count": len(examples),
-        "training_page_count": len({example["group"] for example in examples}),
+        "wiki_topic_count": len(wiki_examples),
+        "external_topic_count": len(external_examples),
+        "training_page_count": len(
+            {example["group"] for example in wiki_examples}
+        ),
         "page_grouped_cross_validation_accuracy": accuracy,
-        "weak_label_source": "existing page-to-subject assignments in xgboost_train.py",
+        "wiki_weak_label_source": "existing page-to-subject assignments in xgboost_train.py",
+        "external_sources": sorted(
+            {example["source"] for example in external_examples}
+        ),
     }
     (output_dir / "metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
@@ -212,6 +271,16 @@ def main():
         type=Path,
         default=Path("models/wiki-topic-classifier"),
     )
+    parser.add_argument(
+        "--oracle-data",
+        type=Path,
+        default=Path(__file__).parent / "data/oracle_skills_topics.jsonl",
+    )
+    parser.add_argument(
+        "--curated-data",
+        type=Path,
+        default=Path(__file__).parent / "data/curated_linux_topics.jsonl",
+    )
     parser.add_argument("--threshold", type=float, default=0.95)
     parser.add_argument("--folds", type=int, default=5)
     args = parser.parse_args()
@@ -224,6 +293,13 @@ def main():
     examples = extract_examples(args.wiki_git_dir)
     if not examples:
         raise SystemExit("No categorized Markdown headings found in the wiki.")
+    try:
+        external_examples = load_topic_examples(args.oracle_data)
+        external_examples.extend(load_topic_examples(args.curated_data))
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Could not load supplemental topic data: {error}") from error
+    if not external_examples:
+        raise SystemExit("No supplemental Oracle or curated topics were loaded.")
 
     page_counts = Counter(example["group"] for example in examples)
     print(
@@ -231,9 +307,15 @@ def main():
         f"{len(page_counts)} categorized wiki pages."
     )
     print("Labels are inherited from each page's existing subject category.")
+    print(
+        f"Supplemental training data: {len(external_examples)} topics from "
+        f"{len({example['source'] for example in external_examples})} sources."
+    )
 
     try:
-        labels, predictions = cross_validated_predictions(examples, args.folds)
+        labels, predictions = cross_validated_predictions(
+            examples, external_examples, args.folds
+        )
     except ValueError as error:
         raise SystemExit(f"Cross-validation could not be completed: {error}") from error
 
@@ -259,7 +341,7 @@ def main():
         )
         return 2
 
-    save_model(args.output_dir, examples, accuracy)
+    save_model(args.output_dir, examples, external_examples, accuracy)
     print(f"Saved trained model artifacts to {args.output_dir}")
     return 0
 

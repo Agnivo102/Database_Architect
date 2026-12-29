@@ -1,0 +1,41 @@
+{"text":"Linux current directory pwd","topic":"Print and understand the current working directory with pwd","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux paths absolute relative root home","topic":"Absolute paths, relative paths, the root directory, and the home directory","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux list files directories ls options hidden files","topic":"List files and directories with ls, including hidden files and long listings","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux create directories mkdir parents","topic":"Create directories and nested paths with mkdir","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux create files touch timestamps","topic":"Create files and update timestamps with touch","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux read write append file modes","topic":"Read, write, and append modes when editing files","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux copy files directories cp","topic":"Copy files and directories with cp","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux move rename files mv","topic":"Move and rename files with mv","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux delete files directories rm safe options","topic":"Delete files and directories with rm and its safety options","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux grep search text patterns","topic":"Search file contents with grep and regular expressions","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux find search files directories names sizes","topic":"Find files and directories by name, type, or size","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux pipes standard input output redirection","topic":"Connect commands with pipes and redirect standard output and errors","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux wc count lines words bytes","topic":"Count lines, words, and bytes with wc","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux file permissions read write execute chmod","topic":"Read and change file permissions with chmod","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux file ownership owner group chown","topic":"Inspect and change file ownership and groups with chown","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux users groups su sudo privileges","topic":"Switch users and run privileged commands with su and sudo","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux process management ps top kill","topic":"Inspect and manage processes with ps, top, and signals","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux hostname uptime system information","topic":"Inspect hostname, uptime, and basic system information","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux network interfaces ip address route","topic":"Inspect network interfaces, IP addresses, and routes","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux mount points filesystems df du","topic":"Inspect mounted filesystems and disk usage with df and du","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux mount unmount filesystems fstab","topic":"Mount and unmount filesystems and understand /etc/fstab","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux filesystem ext4 xfs btrfs","topic":"Linux filesystem basics: ext4, XFS, and Btrfs","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux logical volume manager LVM physical volume volume group logical volume","topic":"LVM concepts: physical volumes, volume groups, and logical volumes","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux systemd services systemctl","topic":"Inspect, start, stop, and enable systemd services with systemctl","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux logs journalctl system logs","topic":"Inspect systemd journal and service logs with journalctl","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux package management dnf yum install update","topic":"Install and update software with DNF or YUM package managers","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux shell scripting variables arguments exit status","topic":"Shell scripts, variables, command arguments, and exit status","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux date formatting timestamps","topic":"Format dates and timestamps with the date command","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux SELinux modes contexts troubleshooting","topic":"SELinux modes, contexts, and basic troubleshooting","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux SSH remote login PuTTY keys","topic":"Connect to Linux hosts using SSH, PuTTY, and key authentication","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux virtual machine cloud host-only adapter networking","topic":"Linux virtual machines, cloud hosts, and host-only networking","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux Oracle database installation prerequisites packages kernel parameters","topic":"Linux prerequisites for installing Oracle Database, including packages and kernel settings","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux Oracle database processes PMON SMON listener","topic":"Recognize Oracle background processes and the listener in Linux process listings","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux dangerous disk commands dd wipefs","topic":"Understand the destructive effects of disk commands such as dd and wipefs","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux backup scripts find archive filenames date","topic":"Build a basic file backup script using find and date-based filenames","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux text editor vi vim save quit search replace","topic":"Edit files with vi or Vim, including save, quit, and search-and-replace","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux environment variables PATH ORACLE_HOME ORACLE_SID","topic":"Environment variables such as PATH, ORACLE_HOME, and ORACLE_SID","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux disk partitions mount points storage","topic":"Disk partitions, block devices, and mount points","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux process resource monitoring memory CPU load","topic":"Monitor CPU, memory, load average, and process resource usage","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux firewall ports network services","topic":"Inspect firewall rules and network ports for database services","label":"Starting with Linux","source":"manually curated for Database_Architect"}
+{"text":"Linux archive compress extract tar gzip","topic":"Create and extract compressed tar archives with tar and gzip","label":"Starting with Linux","source":"manually curated for Database_Architect"}
