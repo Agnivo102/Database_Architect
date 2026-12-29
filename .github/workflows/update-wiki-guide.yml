@@ -1,7 +1,6 @@
 name: Update wiki topic guide
 
 on:
-  gollum:
   workflow_dispatch:
 
 permissions:

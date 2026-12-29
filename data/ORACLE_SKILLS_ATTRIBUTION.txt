@@ -1,0 +1,13 @@
+Oracle Skills topic-heading dataset
+
+Source: https://github.com/oracle/skills
+Pinned source commit: c49153f27308b7cfafa2eb8c583bf22b18d20b88
+Source license: Universal Permissive License (UPL), Version 1.0
+License text: https://github.com/oracle/skills/blob/c49153f27308b7cfafa2eb8c583bf22b18d20b88/LICENSE.txt
+License reference: https://opensource.org/license/upl-1-0
+
+The accompanying JSONL stores selected Markdown heading names, document titles,
+category labels inferred from the source directory/topic, and links to the
+source files. It does not reproduce the source documents' explanatory text.
+Oracle Skills is an Oracle-owned, source-backed skills repository; it is not a
+download of the docs.oracle.com manuals.
