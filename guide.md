@@ -15,15 +15,16 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 - [ASM, high availability, and multitenant](#asm-high-availability-and-multitenant)
 - [Performance and troubleshooting](#performance-and-troubleshooting)
 - [Networking, storage, and security](#networking-storage-and-security)
+- [Other topics](#other-topics)
 
 ## Topic index
 
-82 wiki pages · 382 main-section links. Expand only the area you need.
+83 wiki pages · 370 main-section links. Expand only the area you need.
 
 ### Starting with Linux
 
 <details>
-<summary>13 pages · 53 section links</summary>
+<summary>13 pages · 40 section links</summary>
 
 <details>
 <summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/1.-Create-Github-Account">01 · Create Github Account</a> · 1 topics</summary>
@@ -59,26 +60,19 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/5.-Introduction-to-Linux-(pwd%2C-mount-point%2C-cd%2C%2C-ls%2C-mkdir%2C-touch)">05 · Introduction to Linux (pwd, mount point, cd,, ls, mkdir, touch)</a> · 4 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/5.-Introduction-to-Linux-(pwd%2C-mount-point%2C-cd%2C%2C-ls%2C-mkdir%2C-touch)">05 · Introduction to Linux (pwd, mount point, cd,, ls, mkdir, touch)</a> · 1 topics</summary>
 
 - [Linux is case sensetive](https://github.com/Agnivo102/Database_Architect/wiki/5.-Introduction-to-Linux-(pwd%2C-mount-point%2C-cd%2C%2C-ls%2C-mkdir%2C-touch)#linux-is-case-sensetive)
-- [ls: -List of files](https://github.com/Agnivo102/Database_Architect/wiki/5.-Introduction-to-Linux-(pwd%2C-mount-point%2C-cd%2C%2C-ls%2C-mkdir%2C-touch)#ls--list-of-files)
-- [mkdir d001 :- mkdir(make directory) create a directory](https://github.com/Agnivo102/Database_Architect/wiki/5.-Introduction-to-Linux-(pwd%2C-mount-point%2C-cd%2C%2C-ls%2C-mkdir%2C-touch)#mkdir-d001---mkdirmake-directory-create-a-directory)
-- [touch s:- Create a file.](https://github.com/Agnivo102/Database_Architect/wiki/5.-Introduction-to-Linux-(pwd%2C-mount-point%2C-cd%2C%2C-ls%2C-mkdir%2C-touch)#touch-s--create-a-file)
 
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)">06 · Linux (Absolute path, Relative path, Read mode, Write mode, Append mode,...</a> · 11 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)">06 · Linux (Absolute path, Relative path, Read mode, Write mode, Append mode,...</a> · 7 topics</summary>
 
 - [cal options:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#cal-options)
-- [ls -Rl:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#ls--rl)
-- [cat f002: to read the content of a file.](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#cat-f002-to-read-the-content-of-a-file)
 - [3 modes of opening a file:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#3-modes-of-opening-a-file)
 - [Copying:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#copying)
-- [cp f002 v001/ : copy the file f006 to the directory v001.](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#cp-f002-v001-copy-the-file-f006-to-the-directory-v001)
 - [Moving:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#moving)
-- [mv f002 v001/ : move the file f006 to the directory v001.](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#mv-f002-v001-move-the-file-f006-to-the-directory-v001)
 - [Rename:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#rename)
 - [Deleting:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#deleting)
 - [Word Count:](https://github.com/Agnivo102/Database_Architect/wiki/6.-Linux-(Absolute-path%2C-Relative-path%2C-Read-mode%2C-Write-mode%2C-Append-mode%2C-Timestamp-modification%2C-Redirecting-output-to-a-file%2C-Copying%2C-Moving%2C-Renaming%2C-Deleting%2C-Word-Count)-Commands(cal-options%2C--%2C-cat-options%2C-cp-options%2C-mv-options%2C-rm-options%2C-wc-options)#word-count)
@@ -93,23 +87,18 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A">08 · Linux commands(hostname, uptime, ifconfig, grep, | , vi options (:x, :wq, esc...</a> · 6 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A">08 · Linux commands(hostname, uptime, ifconfig, grep, | , vi options (:x, :wq, esc...</a> · 2 topics</summary>
 
 - [hostname:](https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A#hostname)
-- [uptime:](https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A#uptime)
-- [ifconfig:](https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A#ifconfig)
-- [grep linux f01: Display all the lines containing the word linux](https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A#grep-linux-f01-display-all-the-lines-containing-the-word-linux)
-- [vi filename :- Edit the file](https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A#vi-filename---edit-the-file)
 - [Manupulating . hidden directory](https://github.com/Agnivo102/Database_Architect/wiki/8.-Linux-commands(hostname%2C-uptime%2C-ifconfig%2C-grep%2C-%7C-%2C-vi-options-(%3Ax%2C-%3Awq%2C-esc-%3A-o%2C-esc-%3A-O%2C-esc-%3A-s%2C-esc-%3A-%25s))%3A#manupulating-hidden-directory)
 
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)">09 · Linux Commands. ( su, sudo, ownership change, script, processes), Dangerous...</a> · 6 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)">09 · Linux Commands. ( su, sudo, ownership change, script, processes), Dangerous...</a> · 5 topics</summary>
 
 - [Switch user:](https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)#switch-user)
 - [Change ownership:](https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)#change-ownership)
-- [more filename:- Will display the file in a page like format.](https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)#more-filename--will-display-the-file-in-a-page-like-format)
 - [Script:](https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)#script)
 - [Processes:](https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)#processes)
 - [Introduction to the most powerful and dangerous command in Linux:](https://github.com/Agnivo102/Database_Architect/wiki/9.-Linux-Commands.-(-su%2C-sudo%2C-ownership-change%2C-script%2C-processes)%2C-Dangerous-commands-in-Linux-(dd%2C-wipefs)#introduction-to-the-most-powerful-and-dangerous-command-in-linux)
@@ -126,9 +115,8 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/10.Linux(Find%2C-Backup-Script)">10 · Linux(Find, Backup Script)</a> · 2 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/10.Linux(Find%2C-Backup-Script)">10 · Linux(Find, Backup Script)</a> · 1 topics</summary>
 
-- [find /home/agnivo/ -type f -name f01](https://github.com/Agnivo102/Database_Architect/wiki/10.Linux(Find%2C-Backup-Script)#find-homeagnivo--type-f--name-f01)
 - [Backup Script](https://github.com/Agnivo102/Database_Architect/wiki/10.Linux(Find%2C-Backup-Script)#backup-script)
 
 </details>
@@ -269,7 +257,7 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 ### Oracle architecture and administration
 
 <details>
-<summary>23 pages · 62 section links</summary>
+<summary>23 pages · 61 section links</summary>
 
 <details>
 <summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/20.-Install-oracle-database-into-Linux-Virtual-Machine">20 · Install oracle database into Linux Virtual Machine</a> · 1 topics</summary>
@@ -429,12 +417,11 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)">57 · Hardware types(Disk tape), Backup Policy, Tablespace Monitoring, Process...</a> · 6 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)">57 · Hardware types(Disk tape), Backup Policy, Tablespace Monitoring, Process...</a> · 5 topics</summary>
 
 - [Hardware where data is stored in indystry:](https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)#hardware-where-data-is-stored-in-indystry)
 - [Backup Strategy in the Organization:](https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)#backup-strategy-in-the-organization)
 - [Tablespace Monitoring:](https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)#tablespace-monitoring)
-- [Vi editor options:](https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)#vi-editor-options)
 - [Processes parameter value monitoring:](https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)#processes-parameter-value-monitoring)
 - [Transaction Monotoring:](https://github.com/Agnivo102/Database_Architect/wiki/57.-Hardware-types(Disk-tape)%2C-Backup-Policy%2C-Tablespace-Monitoring%2C-Process-parameter-monitoring%2C-Transaction-Monitoring(Oratop)#transaction-monotoring)
 
@@ -800,7 +787,7 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 ### Performance and troubleshooting
 
 <details>
-<summary>9 pages · 38 section links</summary>
+<summary>9 pages · 36 section links</summary>
 
 <details>
 <summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/36.-Latch-and-Lock%2C-Fixing-a-locked-query-due-to-incomplete-transaction">36 · Latch and Lock, Fixing a locked query due to incomplete transaction</a> · 2 topics</summary>
@@ -876,13 +863,11 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 </details>
 
 <details>
-<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file">77 · Issue in Oracle DB, Steps to fix them, AWR Report Analysis, Time model...</a> · 5 topics</summary>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file">77 · Issue in Oracle DB, Steps to fix them, AWR Report Analysis, Time model...</a> · 3 topics</summary>
 
-- [Top mistakes or issues in Oracle Database system:](https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file#top-mistakes-or-issues-in-oracle-database-system)
 - [Steps to troubleshoot Database error:](https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file#steps-to-troubleshoot-database-error)
 - [Database Statistics:](https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file#database-statistics)
 - [AWR Report Analysis:](https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file#awr-report-analysis)
-- [Top Metrices to look into an AWR Report:](https://github.com/Agnivo102/Database_Architect/wiki/77.-Issue-in-Oracle-DB%2C-Steps-to-fix-them%2C-AWR-Report-Analysis%2C-Time-model-statistics%2C-Input-Output%2C-SQL-Statistics-in-AWR%2C-Wait-Event%2C-Log-Switch-Issue-and-solution%2C-current-log-file-size-%2C-see-the-log-file-wait-events-and-increase-the-size-of-log-file#top-metrices-to-look-into-an-awr-report)
 
 </details>
 
@@ -941,6 +926,23 @@ Welcome to my learning notes on SQL, Oracle Database, Linux, and database operat
 - [How SELinux Works and Labels ("Batches")](https://github.com/Agnivo102/Database_Architect/wiki/80.-SELinux#how-selinux-works-and-labels-batches)
 - [Configuration File, Modes, and Root Privileges](https://github.com/Agnivo102/Database_Architect/wiki/80.-SELinux#configuration-file-modes-and-root-privileges)
 - [Confined vs. Unconfined and Boot Recovery](https://github.com/Agnivo102/Database_Architect/wiki/80.-SELinux#confined-vs-unconfined-and-boot-recovery)
+
+</details>
+
+</details>
+
+### Other topics
+
+<details>
+<summary>1 pages · 4 section links</summary>
+
+<details>
+<summary><a href="https://github.com/Agnivo102/Database_Architect/wiki/81.-Grafana%2C-Crontab%2C-Scenarios%2C-SQL-Profile">81 · Grafana, Crontab, Scenarios, SQL Profile</a> · 4 topics</summary>
+
+- [Grafana:](https://github.com/Agnivo102/Database_Architect/wiki/81.-Grafana%2C-Crontab%2C-Scenarios%2C-SQL-Profile#grafana)
+- [Crontab setup:](https://github.com/Agnivo102/Database_Architect/wiki/81.-Grafana%2C-Crontab%2C-Scenarios%2C-SQL-Profile#crontab-setup)
+- [Some scenarios:](https://github.com/Agnivo102/Database_Architect/wiki/81.-Grafana%2C-Crontab%2C-Scenarios%2C-SQL-Profile#some-scenarios)
+- [SQL Profile:](https://github.com/Agnivo102/Database_Architect/wiki/81.-Grafana%2C-Crontab%2C-Scenarios%2C-SQL-Profile#sql-profile)
 
 </details>
 
